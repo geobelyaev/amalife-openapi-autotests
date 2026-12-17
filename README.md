@@ -1,5 +1,7 @@
 # AmaLife API Autotests (Playwright + TypeScript)
 
+![Playwright API Tests](https://github.com/geobelyaev/amalife-openapi-autotests)
+
 Автоматизированные Black-box API-тесты для мобильного бэкенда **AmaLife** (`https://amalife.app`), написанные по контракту OpenAPI 3.0.
 
 ## Стек технологий
