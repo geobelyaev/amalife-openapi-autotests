@@ -4,9 +4,25 @@
 
 Автоматизированные Black-box API-тесты для мобильного бэкенда **AmaLife** (`https://amalife.app`), написанные по контракту OpenAPI 3.0.
 
-## Стек технологий
-* **TypeScript**
-* **Playwright Test (`APIRequestContext`)**
+> Подробный разбор архитектуры, обоснование выбора стека и пошаговый отчёт о проделанной работе см. в файле **[ARCHITECTURE_AND_REPORT.md](./ARCHITECTURE_AND_REPORT.md)**.
+
+## Окружения (стенды)
+* **Dev / QA (`https://api.dev.amalife.app`):** основной стенд для автоматических прогонов с поддержкой Dev-ручки получения OTP.
+* **Production (`https://api.amalife.app`):** релизная среда 1.3.4 (используется исключительно для аккуратных smoke-проверок без создания тестовой нагрузки).
+
+## Стек и архитектура
+* **TypeScript + Playwright Test (`APIRequestContext`)** — строгая типизация запросов и встроенный HTTP-клиент с HTML-отчётами.
+* **Service Object Pattern (`api/`)** — изоляция HTTP-запросов, заголовков авторизации и нюансов сервера от логики самих проверок.
+* **GitHub Actions CI/CD (`.github/workflows/playwright.yml`)** — автоматический прогон всех тестов в облаке при каждом `push` и `Pull Request` с сохранением артефактов отчёта.
+
+## Структура проекта
+```text
+├── .github/workflows/   # CI/CD пайплайн для облачного запуска тестов
+├── api/                 # Service Object клиенты (Children, Tasks, Rewards, Family)
+├── helpers/             # Хэлпер регистрации, получения OTP и онбординга родителя
+├── tests/               # Спецификации автотестов (15 сценариев)
+└── playwright.config.ts # Конфигурация стенда и последовательного запуска (workers: 1)
+```
 
 ## Покрытые сценарии (15 тестов)
 
